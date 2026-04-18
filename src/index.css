@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'Roboto Mono', monospace;
+  --font-display: 'Orbitron', sans-serif;
+  
+  --color-neon-blue: #00EFFF;
+  --color-neon-pink: #FF00E0;
+  --color-neon-green: #00FF41;
+  --color-neon-red: #FF3131;
+  --color-cyber-black: #050801;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-cyber-black);
+    background-image: 
+      linear-gradient(rgba(0, 239, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 239, 255, 0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
+                linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    background-size: 100% 4px, 3px 100%;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.3;
+  }
+}
+
+.glass-panel {
+  background: rgba(10, 15, 5, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 239, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+}
+
+.neon-border-blue {
+  border: 1px solid var(--color-neon-blue);
+  box-shadow: 0 0 10px rgba(0, 239, 255, 0.3);
+}
+
+.neon-border-pink {
+  border: 1px solid var(--color-neon-pink);
+  box-shadow: 0 0 10px rgba(255, 0, 224, 0.3);
+}
+
+.neon-text-blue {
+  color: var(--color-neon-blue);
+  text-shadow: 0 0 8px rgba(0, 239, 255, 0.5);
+}
+
+.neon-text-pink {
+  color: var(--color-neon-pink);
+  text-shadow: 0 0 8px rgba(255, 0, 224, 0.5);
+}
+
+.neon-text-green {
+  color: var(--color-neon-green);
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.5);
+}
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 10px rgba(255, 49, 49, 0.4); }
+  50% { box-shadow: 0 0 20px rgba(255, 49, 49, 0.8); }
+}
+
+.pulse-red {
+  animation: pulse-red 2s infinite;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050801;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00EFFF33;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00EFFF66;
+}
