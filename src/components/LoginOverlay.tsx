@@ -17,7 +17,7 @@ export const LoginOverlay: React.FC<LoginOverlayProps> = ({ onLogin }) => {
 
     if (step === 1 && email) {
       try {
-        const response = await fetch('https://caredeck-scie.onrender.com//api/request-otp', {
+        const response = await fetch('https://ksachincoder007-caredeck-backend.hf.space/api/request-otp', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: email })
@@ -34,7 +34,7 @@ export const LoginOverlay: React.FC<LoginOverlayProps> = ({ onLogin }) => {
     }
     else if (step === 2 && otp.length === 4) {
       try {
-        const response = await fetch('https://caredeck-scie.onrender.com//api/verify-otp', {
+        const response = await fetch('https://ksachincoder007-caredeck-backend.hf.space//api/verify-otp', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: email, otp: otp })

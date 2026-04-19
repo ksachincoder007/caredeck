@@ -22,7 +22,7 @@ export const ActiveTriage: React.FC = () => {
   useEffect(() => {
     const fetchLiveThreats = async () => {
       try {
-        const response = await fetch('https://caredeck-scie.onrender.com//api/vulnerabilities');
+        const response = await fetch('https://ksachincoder007-caredeck-backend.hf.space/api/vulnerabilities');
         if (response.ok) {
           const liveData = await response.json();
           setVulns(liveData); // Use live data!
